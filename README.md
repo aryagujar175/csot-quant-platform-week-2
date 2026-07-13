@@ -56,3 +56,8 @@ Things that surprised me:
 1. I was really surprised by the improvement in time when I switched from vector to array. I hadn't really expected it to make much of a difference, but it did.
 2. Instead of creating a set s and adding to it (like ++s.writes), creating 7 seperate variables and then returning them as a set really helped improve the latency.
        
+Some things I noticed in a retrospective review of the code (dated 13 July 2026):
+(I am not modifying the code because it should be kept as it was submitted, otherwise "82.79 M" will cease to be true)
+1. get_victim can be completely replaced by just the following: return int(lru[set_idx] >> 28);
+   In the current version of the code, the for loop runs for only the first time the function is called for the particular set_idx, and ifall[set_idx] is immediately set to 1. 
+2. &~x is completely unnecessary at line 80. All nibbles are always <= 7, so it does no function whatsoever. 
